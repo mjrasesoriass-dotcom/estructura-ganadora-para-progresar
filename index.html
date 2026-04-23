@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Estructura que Uso con Mis Clientes — Marcos</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0e0e0e;
+      --white: #f7f6f2;
+      --green: #1D9E75;
+      --green-dark: #0f6e56;
+      --green-light: #e8f5ee;
+      --gray: #555;
+      --gray-light: #999;
+      --border: #e0ddd5;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px; height: 56px;
+      display: flex; align-items: center; justify-content: space-between;
+      z-index: 100;
+    }
+    .nav-logo { font-size: 17px; font-weight: 800; color: var(--black); text-decoration: none; }
+    .nav-logo span { color: var(--green); }
+    .nav-tag { font-size: 12px; color: var(--gray-light); font-weight: 500; }
+
+    /* HERO */
+    .hero {
+      padding: 100px 24px 64px;
+      max-width: 620px; margin: 0 auto; text-align: center;
+    }
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      background: var(--green-light); color: var(--green-dark);
+      border: 1px solid #9fe1cb; border-radius: 20px;
+      padding: 5px 16px; margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 6vw, 46px); font-weight: 800;
+      letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 16px;
+    }
+    .hero h1 em { font-style: normal; color: var(--green); }
+    .hero p {
+      font-size: 16px; color: var(--gray); line-height: 1.65;
+      max-width: 480px; margin: 0 auto;
+    }
+
+    /* DIVIDER */
+    hr { border: none; border-top: 1px solid var(--border); max-width: 620px; margin: 0 auto; }
+
+    /* SECTION */
+    .section { padding: 56px 24px; max-width: 620px; margin: 0 auto; }
+    .section-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--green-dark); margin-bottom: 10px;
+    }
+    .section h2 {
+      font-size: clamp(22px, 4.5vw, 32px); font-weight: 800;
+      letter-spacing: -0.8px; line-height: 1.2; margin-bottom: 16px;
+    }
+    .section p { font-size: 15px; color: var(--gray); line-height: 1.7; margin-bottom: 14px; }
+
+    /* ERROR BOX */
+    .error-box {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px 24px; margin-top: 24px;
+    }
+    .error-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gray-light); margin-bottom: 16px; }
+    .error-item {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 13px 0; border-bottom: 1px solid var(--border);
+    }
+    .error-item:last-child { border-bottom: none; }
+    .error-num {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: #fcebeb; border: 1px solid #f7c1c1;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800; color: #a32d2d; flex-shrink: 0;
+    }
+    .error-text { font-size: 14px; color: var(--black); line-height: 1.5; }
+    .error-text strong { font-weight: 700; }
+
+    /* DARK SECTION */
+    .dark-section {
+      background: var(--black); color: var(--white);
+      padding: 64px 24px;
+    }
+    .dark-inner { max-width: 620px; margin: 0 auto; }
+    .dark-section .section-label { color: var(--green); }
+    .dark-section h2 { color: var(--white); margin-bottom: 12px; }
+    .dark-section p { color: #aaa; }
+
+    /* PILARES */
+    .pilares { margin-top: 32px; display: grid; gap: 14px; }
+    .pilar {
+      background: #1a1a1a; border: 1px solid #2a2a2a;
+      border-radius: 16px; padding: 22px;
+    }
+    .pilar-top { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+    .pilar-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--green-light); border: 1px solid #9fe1cb;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .pilar-icon svg { width: 18px; height: 18px; }
+    .pilar h3 { font-size: 16px; font-weight: 700; color: var(--white); }
+    .pilar p { font-size: 14px; color: #888; line-height: 1.6; }
+
+    /* ESTRUCTURAS */
+    .estructuras { margin-top: 28px; display: grid; gap: 12px; }
+    .estructura {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
+    }
+    .estructura-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 20px; cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .estructura-header h3 { font-size: 15px; font-weight: 700; color: var(--black); }
+    .estructura-dias {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--green-dark);
+      background: var(--green-light); border: 1px solid #9fe1cb;
+      border-radius: 20px; padding: 3px 10px; white-space: nowrap;
+    }
+    .estructura-body { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; }
+    .estructura-body.open { max-height: 400px; padding: 0 20px 18px; }
+    .estructura-body p { font-size: 14px; color: var(--gray); line-height: 1.6; margin-bottom: 10px; }
+    .dias-grid { display: grid; gap: 8px; margin-top: 12px; }
+    .dia {
+      display: flex; gap: 12px; align-items: center;
+      background: #f8f7f4; border-radius: 10px; padding: 10px 14px;
+    }
+    .dia-num {
+      font-size: 11px; font-weight: 800; color: var(--green-dark);
+      background: var(--green-light); border-radius: 6px;
+      padding: 3px 8px; white-space: nowrap;
+    }
+    .dia-name { font-size: 14px; font-weight: 600; color: var(--black); }
+    .dia-desc { font-size: 12px; color: var(--gray-light); }
+
+    /* TOP SET BACK OFF */
+    .tsbo-box {
+      background: var(--black); border-radius: 20px;
+      padding: 32px 24px; margin-top: 32px; text-align: center;
+    }
+    .tsbo-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--green); margin-bottom: 8px;
+    }
+    .tsbo-title { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 16px; }
+    .tsbo-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .tsbo-step {
+      background: #1a1a1a; border: 1px solid #2a2a2a;
+      border-radius: 12px; padding: 16px 12px; text-align: center;
+    }
+    .tsbo-step .s-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #666; margin-bottom: 6px; }
+    .tsbo-step .s-val { font-size: 18px; font-weight: 800; color: var(--green); line-height: 1.1; }
+    .tsbo-step .s-sub { font-size: 11px; color: #666; margin-top: 4px; }
+    .tsbo-desc { font-size: 14px; color: #888; line-height: 1.6; }
+
+    /* REVISIONES */
+    .revisiones { margin-top: 28px; }
+    .revision {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 16px 0; border-bottom: 1px solid var(--border);
+    }
+    .revision:last-child { border-bottom: none; }
+    .rev-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--green-light); border: 1px solid #9fe1cb;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .rev-icon svg { width: 16px; height: 16px; }
+    .rev-content h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .rev-content p { font-size: 14px; color: var(--gray); line-height: 1.5; }
+
+    /* CTA FINAL */
+    .cta-section {
+      background: var(--green-light); border-top: 1px solid #9fe1cb;
+      padding: 64px 24px; text-align: center;
+    }
+    .cta-inner { max-width: 480px; margin: 0 auto; }
+    .cta-section h2 {
+      font-size: clamp(22px, 5vw, 32px); font-weight: 800;
+      letter-spacing: -0.8px; margin-bottom: 12px;
+    }
+    .cta-section p { font-size: 15px; color: var(--gray); line-height: 1.6; margin-bottom: 28px; }
+    .cta-word {
+      display: block; font-size: 36px; font-weight: 800;
+      color: var(--green-dark); letter-spacing: 0.05em; margin: 16px 0;
+    }
+    .cta-note { font-size: 13px; color: var(--gray-light); margin-top: 16px; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 24px;
+      text-align: center; font-size: 12px; color: var(--gray-light);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="#">Marcos<span>.</span></a>
+    <span class="nav-tag">Asesor&#237;a 1 a 1</span>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="badge">Solo para los que comentaron RUTINA</div>
+    <h1>La estructura que uso<br>con mis clientes para<br>que <em>por fin progresen.</em></h1>
+    <p>No es una rutina. Es el sistema detr&#225;s de la rutina. Lo que hace que unos progresen semana tras semana y otros se queden estancados para siempre.</p>
+  </div>
+
+  <hr>
+
+  <!-- POR QUE FALLA -->
+  <section class="section">
+    <div class="section-label">El problema real</div>
+    <h2>Por qu&#233; cambiar de rutina constantemente te mantiene delgado</h2>
+    <p>El error m&#225;s com&#250;n en hombres delgados que no progresan no es la rutina que eligen. Es que las cambian antes de que su cuerpo tenga tiempo de adaptarse y crecer.</p>
+    <p>Cambias de rutina cada 4-6 semanas porque no ves resultados r&#225;pidos. Pero el problema no era la rutina. Era que no ten&#237;as un sistema de progresi&#243;n dentro de ella.</p>
+
+    <div class="error-box">
+      <div class="error-title">Los 3 errores que te bloquean</div>
+      <div class="error-item">
+        <div class="error-num">1</div>
+        <div class="error-text"><strong>Cambias de rutina demasiado pronto.</strong> Tu cuerpo necesita tiempo para adaptarse. Si cambias antes de 8-12 semanas, nunca sabes si la rutina funcionaba o no.</div>
+      </div>
+      <div class="error-item">
+        <div class="error-num">2</div>
+        <div class="error-text"><strong>No tienes una estrategia de progresi&#243;n.</strong> Hacer los mismos ejercicios con el mismo peso semana tras semana es la definici&#243;n de no progresar.</div>
+      </div>
+      <div class="error-item">
+        <div class="error-num">3</div>
+        <div class="error-text"><strong>No revisas ni ajustas.</strong> Un plan que no se monitoriza y ajusta es solo papel. Tu cuerpo cambia y el plan tiene que cambiar con &#233;l.</div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- LOS 3 PILARES -->
+  <div class="dark-section">
+    <div class="dark-inner">
+      <div class="section-label">El sistema</div>
+      <h2 style="font-size: clamp(22px, 4.5vw, 32px); font-weight: 800; letter-spacing: -0.8px; line-height: 1.2; margin-bottom: 12px;">Los 3 pilares de la estructura</h2>
+      <p style="font-size: 15px; color: #aaa; line-height: 1.65;">Esto es lo que diferencia a un cliente que progresa de uno que lleva a&#241;os dando vueltas en c&#237;rculos.</p>
+      <div class="pilares">
+        <div class="pilar">
+          <div class="pilar-top">
+            <div class="pilar-icon">
+              <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="8" width="14" height="2.5" rx="1.25" fill="#0f6e56"/>
+                <rect x="0" y="6" width="3" height="6" rx="1.5" fill="#1D9E75"/>
+                <rect x="15" y="6" width="3" height="6" rx="1.5" fill="#1D9E75"/>
+                <rect x="5" y="5" width="2" height="8" rx="1" fill="#0f6e56"/>
+                <rect x="11" y="5" width="2" height="8" rx="1" fill="#0f6e56"/>
+              </svg>
+            </div>
+            <h3>Estructura adaptada a tu vida</h3>
+          </div>
+          <p>No todos pueden entrenar 5 d&#237;as. No todos tienen hora y media. La estructura se elige seg&#250;n tu disponibilidad real, no la ideal. 3, 4 o 5 d&#237;as, siempre con la distribuci&#243;n que maximiza la frecuencia por grupo muscular.</p>
+        </div>
+        <div class="pilar">
+          <div class="pilar-top">
+            <div class="pilar-icon">
+              <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 14 L7 9 L10 12 L14 5" stroke="#1D9E75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="14" cy="4.5" r="1.5" fill="#0f6e56"/>
+              </svg>
+            </div>
+            <h3>Progresi&#243;n medible semana a semana</h3>
+          </div>
+          <p>La carga de entrenamiento tiene que crecer de forma controlada. Sin un ritmo de progresi&#243;n marcado, tu cuerpo no tiene motivo para crecer. El progreso se mide, no se supone.</p>
+        </div>
+        <div class="pilar">
+          <div class="pilar-top">
+            <div class="pilar-icon">
+              <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="9" cy="9" r="6.5" stroke="#1D9E75" stroke-width="1.8"/>
+                <path d="M9 5.5v4l2.5 2.5" stroke="#0f6e56" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Revisiones y reajuste continuo</h3>
+          </div>
+          <p>Un plan sin revisi&#243;n es un plan muerto. Cada cierto tiempo se analiza c&#243;mo responde el cuerpo y se ajusta la planificaci&#243;n. Si no progresas, algo cambia. Siempre.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ESTRUCTURAS -->
+  <section class="section">
+    <div class="section-label">Las estructuras</div>
+    <h2>&#191;Qu&#233; estructura encaja con tu situaci&#243;n?</h2>
+    <p>Dependiendo de tu disponibilidad y nivel, la distribuci&#243;n cambia. Toca cada una para ver c&#243;mo se organiza.</p>
+
+    <div class="estructuras">
+
+      <div class="estructura">
+        <div class="estructura-header" onclick="toggle(this)">
+          <h3>Full Body</h3>
+          <span class="estructura-dias">3 d&#237;as/sem.</span>
+        </div>
+        <div class="estructura-body">
+          <p>Ideal para quien empieza o tiene poca disponibilidad. Alta frecuencia por grupo muscular. Cada sesi&#243;n trabaja el cuerpo completo con ejercicios compuestos.</p>
+          <div class="dias-grid">
+            <div class="dia"><span class="dia-num">D1</span><div><div class="dia-name">Full Body A</div></div></div>
+            <div class="dia"><span class="dia-num">D2</span><div><div class="dia-name">Descanso</div></div></div>
+            <div class="dia"><span class="dia-num">D3</span><div><div class="dia-name">Full Body B</div></div></div>
+            <div class="dia"><span class="dia-num">D4</span><div><div class="dia-name">Descanso</div></div></div>
+            <div class="dia"><span class="dia-num">D5</span><div><div class="dia-name">Full Body C</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="estructura">
+        <div class="estructura-header" onclick="toggle(this)">
+          <h3>Torso &#8211; Pierna</h3>
+          <span class="estructura-dias">4 d&#237;as/sem.</span>
+        </div>
+        <div class="estructura-body">
+          <p>Una de las estructuras m&#225;s efectivas para ganar masa. Permite alta frecuencia con buena recuperaci&#243;n. Perfecta para nivel intermedio.</p>
+          <div class="dias-grid">
+            <div class="dia"><span class="dia-num">D1</span><div><div class="dia-name">Torso A</div></div></div>
+            <div class="dia"><span class="dia-num">D2</span><div><div class="dia-name">Pierna A</div></div></div>
+            <div class="dia"><span class="dia-num">D3</span><div><div class="dia-name">Descanso</div></div></div>
+            <div class="dia"><span class="dia-num">D4</span><div><div class="dia-name">Torso B</div></div></div>
+            <div class="dia"><span class="dia-num">D5</span><div><div class="dia-name">Pierna B</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="estructura">
+        <div class="estructura-header" onclick="toggle(this)">
+          <h3>Push &#8211; Pull &#8211; Legs + Torso &#8211; Pierna</h3>
+          <span class="estructura-dias">5 d&#237;as/sem.</span>
+        </div>
+        <div class="estructura-body">
+          <p>Para quien tiene mayor disponibilidad. Combina dos estructuras para maximizar la frecuencia y el volumen por grupo muscular con una recuperaci&#243;n bien distribuida.</p>
+          <div class="dias-grid">
+            <div class="dia"><span class="dia-num">D1</span><div><div class="dia-name">Push</div></div></div>
+            <div class="dia"><span class="dia-num">D2</span><div><div class="dia-name">Pull</div></div></div>
+            <div class="dia"><span class="dia-num">D3</span><div><div class="dia-name">Legs</div></div></div>
+            <div class="dia"><span class="dia-num">D4</span><div><div class="dia-name">Descanso</div></div></div>
+            <div class="dia"><span class="dia-num">D5</span><div><div class="dia-name">Torso</div></div></div>
+            <div class="dia"><span class="dia-num">D6</span><div><div class="dia-name">Pierna</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="estructura">
+        <div class="estructura-header" onclick="toggle(this)">
+          <h3>Push &#8211; Pull</h3>
+          <span class="estructura-dias">4 d&#237;as/sem.</span>
+        </div>
+        <div class="estructura-body">
+          <p>Estructura simplificada que agrupa empuje y tirón. Buena opci&#243;n para quien prefiere sesiones m&#225;s cortas pero frecuentes.</p>
+          <div class="dias-grid">
+            <div class="dia"><span class="dia-num">D1</span><div><div class="dia-name">Push A</div></div></div>
+            <div class="dia"><span class="dia-num">D2</span><div><div class="dia-name">Pull A</div></div></div>
+            <div class="dia"><span class="dia-num">D3</span><div><div class="dia-name">Push B</div></div></div>
+            <div class="dia"><span class="dia-num">D4</span><div><div class="dia-name">Pull B</div></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TOP SET BACK OFF -->
+    <div class="tsbo-box">
+      <div class="tsbo-label">La clave de la progresi&#243;n</div>
+      <div class="tsbo-title">Top Set &#8211; Back Off</div>
+      <div class="tsbo-steps">
+        <div class="tsbo-step">
+          <div class="s-label">Top Set</div>
+          <div class="s-val">1&#215;4&#8211;6</div>
+          <div class="s-sub">M&#225;ximo esfuerzo del d&#237;a</div>
+        </div>
+        <div class="tsbo-step">
+          <div class="s-label">Back Off</div>
+          <div class="s-val">2&#215;8&#8211;12</div>
+          <div class="s-sub">&#8722;15&#8211;20% del Top Set</div>
+        </div>
+      </div>
+      <div class="tsbo-desc">El Top Set marca tu nivel real ese d&#237;a. El Back Off acumula volumen de calidad. Esta combinaci&#243;n es la que permite medir el progreso con precisi&#243;n y saber exactamente si est&#225;s avanzando semana a semana.</div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- REVISIONES -->
+  <section class="section">
+    <div class="section-label">El sistema de revisi&#243;n</div>
+    <h2>C&#243;mo se asegura de que siempre progreses</h2>
+    <p>Un plan sin seguimiento es solo papel. El sistema de revisiones es lo que convierte una rutina en un proceso que realmente funciona.</p>
+    <div class="revisiones">
+      <div class="revision">
+        <div class="rev-icon">
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 2v4l3 3" stroke="#1D9E75" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="8" cy="8" r="5.5" stroke="#0f6e56" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="rev-content">
+          <h4>Revisi&#243;n semanal de cargas</h4>
+          <p>Cada semana se registran todas las series trabajadas: el Top Set y los Back Offs de cada ejercicio principal. Si el peso no progresa en 2&#8211;3 semanas seguidas, algo cambia en la planificaci&#243;n.</p>
+        </div>
+      </div>
+      <div class="revision">
+        <div class="rev-icon">
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="3" width="12" height="10" rx="2" stroke="#1D9E75" stroke-width="1.5"/>
+            <path d="M5 7h6M5 10h4" stroke="#0f6e56" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="rev-content">
+          <h4>Revisi&#243;n mensual de la planificaci&#243;n</h4>
+          <p>Cada mes se analiza c&#243;mo ha respondido el cuerpo en global: peso corporal, medidas, rendimiento y bienestar. Con esos datos se decide si se contin&#250;a igual o se ajusta.</p>
+        </div>
+      </div>
+      <div class="revision">
+        <div class="rev-icon">
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 12 C4 8 12 8 12 4" stroke="#1D9E75" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M9 4h3v3" stroke="#0f6e56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="rev-content">
+          <h4>Reajuste cuando el progreso se frena</h4>
+          <p>Si las cargas se estancan, se puede cambiar el esquema de series y repeticiones, variar el ejercicio principal o ajustar la nutrici&#243;n. El plan nunca se abandona, se optimiza.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <div class="cta-section">
+    <div class="cta-inner">
+      <h2>&#191;Quieres aplicar esta estructura a tu caso concreto?</h2>
+      <p>Esto es el sistema general. Pero la estructura que te funciona a ti depende de tu disponibilidad, tu nivel y c&#243;mo responde tu cuerpo. Si quieres que lo veamos juntos, escr&#237;beme directamente.</p>
+      <span class="cta-word">RESP&#211;NDEME</span>
+      <p>y cu&#233;ntame cu&#225;ntos d&#237;as puedes entrenar y cu&#225;nto tiempo llevas sin progresar.</p>
+      <p class="cta-note">Sin compromiso &#183; Te respondo en menos de 24h</p>
+      <a href="https://wa.link/b4oaji" style="display:inline-block; margin-top: 24px; background: #25D366; color: #fff; border-radius: 12px; padding: 16px 32px; font-size: 16px; font-weight: 700; text-decoration: none; -webkit-tap-highlight-color: transparent;">&#128172; Escr&#237;beme por WhatsApp</a>
+    </div>
+  </div>
+
+  <footer>
+    <strong>Marcos</strong> &#183; Asesor&#237;a de transformaci&#243;n f&#237;sica 1 a 1
+  </footer>
+
+  <script>
+    function toggle(header) {
+      var body = header.nextElementSibling;
+      body.classList.toggle('open');
+    }
+  </script>
+
+</body>
+</html>
