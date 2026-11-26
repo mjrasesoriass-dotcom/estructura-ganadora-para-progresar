@@ -475,5 +475,61 @@
     }
   </script>
 
+
+<!-- Nombre y WhatsApp antes del contenido: se apunta en la hoja «Tracking de lead magnets» (cuenta MJR) -->
+<style>
+#lmGate{position:fixed;inset:0;background:rgba(20,20,20,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:9999}
+#lmGate.on{display:flex}
+#lmGate .box{background:#fff;color:#222;border-radius:18px;max-width:420px;width:100%;padding:24px;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.2)}
+#lmGate h3{font-size:21px;margin:0 0 8px}
+#lmGate p{font-size:15px;color:#555;margin:0 0 14px;line-height:1.4}
+#lmGate input[type=text],#lmGate input[type=tel]{display:block;width:100%;box-sizing:border-box;min-height:50px;border:1.5px solid #ddd;border-radius:12px;padding:12px 14px;font-size:16px;margin-bottom:10px;background:#f8f7f4}
+#lmGate input:focus{outline:none;border-color:#1D9E75;background:#fff}
+#lmGate label{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#555;margin:4px 0 14px;cursor:pointer}
+#lmGate label input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:#1D9E75}
+#lmGate button{display:block;width:100%;min-height:52px;border:none;border-radius:12px;background:#1D9E75;color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+#lmGate small{display:block;font-size:12px;color:#888;margin-top:12px;line-height:1.4}
+</style>
+<div id="lmGate" role="dialog" aria-modal="true" aria-labelledby="lmT"><form class="box" onsubmit="return lmEnviar(event)">
+<h3 id="lmT">Antes de verlo</h3><p>Déjame tu nombre y tu WhatsApp y te enseño la estructura que uso con mis clientes.</p>
+<input type="text" id="lmN" placeholder="Tu nombre" autocomplete="given-name" required maxlength="60">
+<input type="tel" id="lmW" placeholder="Tu WhatsApp (con prefijo si no eres de España)" autocomplete="tel" required pattern="[+0-9 ]{9,16}" maxlength="16">
+<label><input type="checkbox" required> Acepto que Marcos me escriba por WhatsApp sobre mi entrenamiento.</label>
+<button type="submit">Ver la estructura</button>
+<small>Tus datos solo los veo yo, para escribirte. No los comparto con nadie y puedes pedirme que los borre cuando quieras por WhatsApp.</small>
+</form></div>
+<script>
+var LM_REGALO = "ESTRUCTURA", LM_MODE = "page", lmOk = false, lmIni = false;
+try { lmOk = localStorage.getItem("lm_" + LM_REGALO) === "1"; } catch (e) {}
+function lmLead(ev, n, w, r){
+  var f = new URLSearchParams({"entry.341250840": LM_REGALO, "entry.1327802918": ev,
+    "entry.1656211151": n || "", "entry.1292239834": w || "", "entry.1937905256": r || ""});
+  try { fetch("https://docs.google.com/forms/d/e/1FAIpQLSfTuZptTLuYikZhgtn9taDBSJYJOXh8dUNDOuHOgp96zDbnEA/formResponse", {method: "POST", mode: "no-cors", body: f}); } catch (e) {}
+}
+function lmResultado(){ return LM_MODE === "calc" ? (document.getElementById("r-total").textContent + " kcal") : ""; }
+function lmEnviar(e){
+  e.preventDefault(); lmOk = true;
+  try { localStorage.setItem("lm_" + LM_REGALO, "1"); } catch (x) {}
+  document.getElementById("lmGate").classList.remove("on");
+  if (LM_MODE === "calc") lmCalc();
+  lmLead("lead", document.getElementById("lmN").value.trim(), document.getElementById("lmW").value.trim(), lmResultado());
+  return false;
+}
+if (LM_MODE === "calc") {
+  var lmCalc = calcular;
+  calcular = function(){
+    if (!lmIni) { lmIni = true; lmLead("inicio"); }
+    lmCalc();
+    var r = document.getElementById("res-card");
+    if (!lmOk && r.style.display !== "none") {
+      r.style.display = "none"; document.getElementById("cta-card").style.display = "none";
+      document.getElementById("lmGate").classList.add("on"); document.getElementById("lmN").focus();
+    }
+  };
+} else {
+  lmLead("inicio");
+  if (!lmOk) document.getElementById("lmGate").classList.add("on");
+}
+</script>
 </body>
 </html>
